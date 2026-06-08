@@ -2,7 +2,7 @@ mod csv;
 
 use clap::{Parser, Subcommand};
 
-pub use self::csv::CsvCommand;
+pub use self::csv::{CsvCommand, OutputFormat};
 
 #[derive(Parser, Debug)]
 #[command(
