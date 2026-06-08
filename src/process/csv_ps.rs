@@ -8,13 +8,12 @@ use crate::cli::{CsvCommand, OutputFormat};
 // 处理 csv 子命令：
 pub fn process_csv(cmd: CsvCommand) -> Result<()> {
     // 根据输入路径创建 csv 读取器
-    // 这里用 &cmd.input 是借用，不拿走所有权
+    // 这里用 &cmd.input 是借用，不拿走所有权 
     let mut reader = Reader::from_path(&cmd.input)?;
 
     // 读取表头，例如：
     // name,age,city
-    // clone 的原因是 headers() 返回的是借用，
-    // 而后面我们还要继续使用 reader 读取 records()，所以拷贝一份更方便（因为借用和读取不能同时进行，原子性）
+    //拷贝一份副本（因为上方 reader 已经 获取了可变引用，这里又要不可变引用，就会造成 borrow 借用冲突）
     let headers = reader.headers()?.clone();
 
     // 预先分配一个容量为 128 的 Vec，用来存放最终的每一行结果
